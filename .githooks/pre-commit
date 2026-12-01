@@ -1,0 +1,36 @@
+#!/bin/sh
+# Refuses a commit that carries personal data. Enabled per clone with:
+#   git config core.hooksPath .githooks
+
+blocked='^(exports/|screenshots/|MoneyTrackerTests/Private/|Config/Local\.xcconfig$)|\.(store|store-shm|store-wal|sqlite|db)$|(^|/)\.env$'
+paths=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "$blocked")
+if [ -n "$paths" ]; then
+    echo "pre-commit: personal data staged, commit refused:" >&2
+    echo "$paths" | sed 's/^/  /' >&2
+    exit 1
+fi
+
+# Values that identify you, read from the local-only files so this hook
+# holds none of them: the signing team; every timestamp and multi-word
+# description of a real export (every file there is a ledger export, whatever
+# its name). People's names are matched as whole words only.
+patterns=$(mktemp)
+names=$(mktemp)
+trap 'rm -f "$patterns" "$names"' EXIT
+sed -n 's/^[[:space:]]*DEVELOPMENT_TEAM[[:space:]]*=[[:space:]]*\([A-Z0-9]\{10\}\).*/\1/p' Config/Local.xcconfig 2>/dev/null >> "$patterns"
+for file in MoneyTrackerTests/Private/*.json exports/*.json; do
+    [ -f "$file" ] || continue
+    grep -ohE '"(completedAt|createdAt)": *"[^"]*"' "$file" | sed -E 's/.*: *"([^"]*)"/\1/' >> "$patterns"
+    grep -ohE '"(note|to)": *"[^"]*"' "$file" | sed -E 's/.*: *"([^"]*)"/\1/' | grep -E '^.{8,}$' | grep ' ' >> "$patterns"
+    grep -ohE '"counterparty": *"[^"]*"' "$file" | sed -E 's/.*: *"([^"]*)"/\1/' >> "$names"
+done
+
+added=$(git diff --cached -U0 --diff-filter=ACMR | grep '^+' | grep -v '^+++')
+if [ -s "$patterns" ] && printf '%s\n' "$added" | grep -qF -f "$patterns"; then
+    echo "pre-commit: staged lines contain personal values (team ID, real ledger data), commit refused." >&2
+    exit 1
+fi
+if [ -s "$names" ] && printf '%s\n' "$added" | grep -qwF -f "$names"; then
+    echo "pre-commit: staged lines contain the name of someone from the real finance data, commit refused." >&2
+    exit 1
+fi

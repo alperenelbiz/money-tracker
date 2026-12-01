@@ -1,0 +1,114 @@
+name: MoneyTracker
+options:
+  bundleIdPrefix: com.alperenelbiz
+  deploymentTarget:
+    iOS: "27.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+# The signing team comes from the gitignored Config/Local.xcconfig.
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+targets:
+  MoneyTracker:
+    type: application
+    platform: iOS
+    sources: [MoneyTracker]
+    dependencies:
+      - target: MoneyTrackerWidget
+    entitlements:
+      path: MoneyTracker/MoneyTracker.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.alperenelbiz.moneytracker]
+    # The widget's + opens moneytracker://new. UIFileSharingEnabled has no
+    # INFOPLIST_KEY_ build setting, so it goes in the file itself.
+    info:
+      path: MoneyTracker/Info.plist
+      properties:
+        UIFileSharingEnabled: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.alperenelbiz.moneytracker
+            CFBundleURLSchemes: [moneytracker]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alperenelbiz.moneytracker
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        PRODUCT_NAME: MoneyTracker
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Money Tracker
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        DEVELOPMENT_LANGUAGE: tr
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+  MoneyTrackerWidget:
+    type: app-extension
+    platform: iOS
+    # The widget compiles the shared model and logic files directly rather
+    # than through a framework: one store, one set of rules, no extra target.
+    sources:
+      - MoneyTrackerWidget
+      - MoneyTracker/Core/Day.swift
+      - MoneyTracker/Core/TurkishFormat.swift
+      - MoneyTracker/Core/Palette.swift
+      - MoneyTracker/App/AppSchema.swift
+      - MoneyTracker/App/NewEntryIntent.swift
+      - MoneyTracker/Model
+      - MoneyTracker/Logic
+      - MoneyTracker/Views/FinanceComponents.swift
+    entitlements:
+      path: MoneyTrackerWidget/MoneyTrackerWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.alperenelbiz.moneytracker]
+    info:
+      path: MoneyTrackerWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Money Tracker
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alperenelbiz.moneytracker.widget
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+  MoneyTrackerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - MoneyTrackerTests
+    dependencies:
+      - target: MoneyTracker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.alperenelbiz.moneytracker.tests
+  MoneyTrackerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MoneyTrackerUITests]
+    dependencies:
+      - target: MoneyTracker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.alperenelbiz.moneytracker.uitests
+        TEST_TARGET_NAME: MoneyTracker
+schemes:
+  MoneyTracker:
+    build:
+      targets:
+        MoneyTracker: all
+        MoneyTrackerTests: [test]
+        MoneyTrackerUITests: [test]
+    test:
+      targets: [MoneyTrackerTests, MoneyTrackerUITests]

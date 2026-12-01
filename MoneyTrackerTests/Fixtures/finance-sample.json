@@ -1,0 +1,55 @@
+{
+  "format": "improve.me.finance",
+  "version": 1,
+  "exportedAt": "2026-09-29T09:00:00.000Z",
+  "startingBalance": 100000,
+  "startingDay": "2026-01-01",
+  "categories": [
+    {"ref": "cat:income:maas", "name": "Maaş", "kind": "income", "group": "Ücretler", "groupOrder": 0, "sortOrder": 0},
+    {"ref": "cat:income:diger", "name": "Diğer", "kind": "income", "group": "Diğer", "groupOrder": 1, "sortOrder": 0},
+    {"ref": "cat:income:yatirimlar", "name": "Yatırımlar", "kind": "income", "group": "Diğer", "groupOrder": 1, "sortOrder": 1},
+    {"ref": "cat:expense:kira", "name": "Kira", "kind": "expense", "group": "Ev", "groupOrder": 0, "sortOrder": 0},
+    {"ref": "cat:expense:ev esyasi", "name": "Ev Eşyası", "kind": "expense", "group": "Ev", "groupOrder": 0, "sortOrder": 1},
+    {"ref": "cat:expense:market", "name": "Market", "kind": "expense", "group": "Günlük", "groupOrder": 1, "sortOrder": 0},
+    {"ref": "cat:expense:yemek", "name": "Yemek", "kind": "expense", "group": "Günlük", "groupOrder": 1, "sortOrder": 1},
+    {"ref": "cat:expense:borc diger", "name": "Borç Diğer", "kind": "expense", "group": "Borç", "groupOrder": 2, "sortOrder": 0},
+    {"ref": "cat:expense:krediler", "name": "Krediler", "kind": "expense", "group": "Borç", "groupOrder": 2, "sortOrder": 1}
+  ],
+  "plans": [
+    {"ref": "plan:1", "title": "Dolap", "total": 90000, "count": 3, "firstDay": "2026-08-10", "categoryRef": "cat:expense:ev esyasi"}
+  ],
+  "templates": [],
+  "entries": [
+    {"sourceKey": "sample:1", "kind": "income", "amount": 500000, "day": "2026-08-01", "note": "Acme", "categoryRef": "cat:income:maas"},
+    {"sourceKey": "sample:2", "kind": "expense", "amount": 5000, "day": "2026-08-03", "note": "Gunes Firin", "categoryRef": "cat:expense:market"},
+    {"sourceKey": "sample:3", "kind": "expense", "amount": 30000, "day": "2026-08-10", "note": "Dolap 1/3", "categoryRef": "cat:expense:ev esyasi", "planRef": "plan:1", "installmentIndex": 1},
+    {"sourceKey": "sample:4", "kind": "expense", "amount": 200000, "day": "2026-08-15", "note": "Ev Kirası", "categoryRef": "cat:expense:kira"},
+    {"sourceKey": "sample:5", "kind": "expense", "amount": 3000, "day": "2026-08-20", "note": "Güneş Fırın", "categoryRef": "cat:expense:market"},
+    {"sourceKey": "sample:6", "kind": "income", "amount": 500000, "day": "2026-09-01", "note": "Acme", "categoryRef": "cat:income:maas"},
+    {"sourceKey": "sample:7", "kind": "expense", "amount": 90000, "day": "2026-09-05", "note": "Ortak Yemek", "categoryRef": "cat:expense:yemek"},
+    {"sourceKey": "sample:8", "kind": "income", "amount": 30000, "day": "2026-09-05", "note": "Ali Yemek", "categoryRef": "cat:income:diger"},
+    {"sourceKey": "sample:9", "kind": "income", "amount": 30000, "day": "2026-09-05", "note": "Veli Yemek", "categoryRef": "cat:income:diger"},
+    {"sourceKey": "sample:10", "kind": "expense", "amount": 30000, "day": "2026-09-10", "note": "Dolap 2/3", "categoryRef": "cat:expense:ev esyasi", "planRef": "plan:1", "installmentIndex": 2},
+    {"sourceKey": "sample:11", "kind": "expense", "amount": 20000, "day": "2026-09-10", "note": "Kitap Siparişi", "categoryRef": "cat:expense:borc diger"},
+    {"sourceKey": "sample:12", "kind": "income", "amount": 20000, "day": "2026-09-12", "note": "Ayşe Kitap", "categoryRef": "cat:income:diger"},
+    {"sourceKey": "sample:13", "kind": "expense", "amount": 200000, "day": "2026-09-15", "note": "Ev Kirası", "categoryRef": "cat:expense:kira"},
+    {"sourceKey": "sample:14", "kind": "expense", "amount": 30000, "day": "2026-10-10", "note": "Dolap 3/3", "categoryRef": "cat:expense:ev esyasi", "planRef": "plan:1", "installmentIndex": 3}
+  ],
+  "hints": {
+    "blankAmounts": [
+      {"sourceKey": "sample:blank", "kind": "income", "day": "2026-09-30", "note": "Faiz Getirisi", "categoryRef": "cat:income:yatirimlar"}
+    ],
+    "corrections": [],
+    "merges": [{"to": "Gunes Firin", "from": ["Güneş Fırın"], "count": 2}],
+    "templates": [
+      {"ref": "hint-template:1", "title": "Kira", "kind": "expense", "categoryRef": "cat:expense:kira", "amount": 200000, "dayOfMonth": 15, "isActive": true, "handledMonths": [], "createdAt": "2026-09-28T08:30:00.000Z"}
+    ],
+    "receivables": [
+      {"expenseKey": "sample:7", "shares": [
+        {"counterparty": "Ali", "amount": 30000, "repaidKey": "sample:8"},
+        {"counterparty": "Veli", "amount": 30000, "repaidKey": "sample:9"}
+      ]},
+      {"expenseKey": "sample:11", "shares": [{"counterparty": "Ayşe", "amount": 20000, "repaidKey": "sample:12"}]}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "improve.me.habits",
+  "version": 1,
+  "exportedAt": "2026-09-29T09:00:00Z",
+  "habits": [
+    {"ref": "legacy-1", "legacyID": 1, "name": "Örnek 1", "criterion": null, "monthlyTarget": 10, "colorHex": "#c8f23f", "symbol": null, "sortOrder": 0, "isArchived": false, "reminderMinute": null, "createdAt": "2026-09-01T08:00:00.000Z"},
+    {"ref": "legacy-2", "legacyID": 2, "name": "Örnek 2", "criterion": "Min. 30 Dakika", "monthlyTarget": 12, "colorHex": "#3fa2f2", "symbol": null, "sortOrder": 1, "isArchived": false, "reminderMinute": null, "createdAt": "2026-09-01T08:00:00.000Z"},
+    {"ref": "legacy-3", "legacyID": 3, "name": "Örnek 3", "criterion": "Min. 1 Saat", "monthlyTarget": 8, "colorHex": "#f2a03f", "symbol": null, "sortOrder": 2, "isArchived": false, "reminderMinute": null, "createdAt": "2026-09-01T08:00:00.000Z"},
+    {"ref": "legacy-4", "legacyID": 4, "name": "Örnek 4", "criterion": "Max. 30 Dakika", "monthlyTarget": 20, "colorHex": "#f23f6b", "symbol": null, "sortOrder": 3, "isArchived": false, "reminderMinute": null, "createdAt": "2026-09-20T08:00:00.000Z"},
+    {"ref": "legacy-5", "legacyID": 5, "name": "Örnek 5", "criterion": null, "monthlyTarget": 0, "colorHex": "#8a3ff2", "symbol": null, "sortOrder": 4, "isArchived": false, "reminderMinute": null, "createdAt": "2026-09-01T08:00:00.000Z"}
+  ],
+  "completions": [
+    {"ref": "legacy-1", "day": "2026-09-02", "completedAt": "2026-09-02T05:10:00.000Z"},
+    {"ref": "legacy-1", "day": "2026-09-03", "completedAt": "2026-09-03T05:12:00.000Z"},
+    {"ref": "legacy-1", "day": "2026-09-04", "completedAt": "2026-09-04T05:05:00.000Z"},
+    {"ref": "legacy-1", "day": "2026-09-10", "completedAt": "2026-09-10T05:20:00.000Z"},
+    {"ref": "legacy-2", "day": "2026-09-05", "completedAt": "2026-09-05T20:00:00.000Z"},
+    {"ref": "legacy-2", "day": "2026-09-06", "completedAt": "2026-09-06T20:00:00.000Z"},
+    {"ref": "legacy-3", "day": "2026-09-12", "completedAt": "2026-09-12T18:00:00.000Z"},
+    {"ref": "legacy-4", "day": "2026-09-21", "completedAt": "2026-09-21T22:00:00.000Z"},
+    {"ref": "legacy-4", "day": "2026-09-22", "completedAt": "2026-09-22T22:00:00.000Z"},
+    {"ref": "legacy-5", "day": "2026-09-15", "completedAt": "2026-09-15T17:00:00.000Z"},
+    {"ref": "legacy-5", "day": "2026-09-16", "completedAt": "2026-09-16T17:00:00.000Z"},
+    {"ref": "legacy-5", "day": "2026-09-17", "completedAt": "2026-09-17T17:00:00.000Z"}
+  ]
+}
